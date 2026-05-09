@@ -9,8 +9,8 @@ from media.media import *
 
 from modules import triangle, circle, rectangle, qrcode, uart
 
-PICTURE_WIDTH = 320
-PICTURE_HEIGHT = 240
+PICTURE_WIDTH = 120
+PICTURE_HEIGHT = 120
 lcd_width = 800
 lcd_height = 480
 

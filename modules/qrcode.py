@@ -27,5 +27,17 @@ def detect(img):
             tens = 0
             ones = 0
 
-        return {'found': True, 'tens': tens, 'ones': ones, 'value': digital_value}
-    return {'found': False}
+        # 状态帧为 1，第四位默认 0（电机转动）
+        status_frame = 1
+        control_signal = 0
+
+        # 返回二进制数据帧
+        return bytes([status_frame, tens, ones, control_signal])
+
+    # 未检测到二维码，状态帧为 0，其他位填充 0
+    status_frame = 0
+    tens = 0
+    ones = 0
+    control_signal = 0
+
+    return bytes([status_frame, tens, ones, control_signal])

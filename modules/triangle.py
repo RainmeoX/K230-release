@@ -23,13 +23,13 @@ def calculate_angle(p1, p2, p3):
     except:
         return 0
 
-def is_equilateral_triangle(corners, side_tolerance=0.2, angle_tolerance=20):
+def is_equilateral_triangle(corners, side_tolerance=0.3, angle_tolerance=25):
     if len(corners) != 3:
         return False
     side1 = distance(corners[0], corners[1])
     side2 = distance(corners[1], corners[2])
     side3 = distance(corners[2], corners[0])
-    if side1 < 10 or side2 < 10 or side3 < 10:
+    if side1 < 8 or side2 < 8 or side3 < 8:
         return False
     avg_side = (side1 + side2 + side3) / 3
     side1_diff = abs(side1 - avg_side) / avg_side
@@ -46,32 +46,40 @@ def is_equilateral_triangle(corners, side_tolerance=0.2, angle_tolerance=20):
                     abs(angle3 - 60) <= angle_tolerance)
     return sides_equal and angles_equal
 
-def is_valid_triangle(corners, min_area=100, max_area=10000, angle_tolerance=20):
+def is_valid_triangle(corners, min_area=50, max_area=35000, angle_tolerance=25):
     if len(corners) != 3:
         return False
     side1 = distance(corners[0], corners[1])
     side2 = distance(corners[1], corners[2])
     side3 = distance(corners[2], corners[0])
+    avg_side = (side1 + side2 + side3) / 3
+    if avg_side < 6:
+        return False
     area = abs((corners[1][0] - corners[0][0]) * (corners[2][1] - corners[0][1]) -
                (corners[2][0] - corners[0][0]) * (corners[1][1] - corners[0][1])) / 2
+    if area < min_area or area > max_area:
+        return False
     angle1 = calculate_angle(corners[0], corners[1], corners[2])
     angle2 = calculate_angle(corners[1], corners[2], corners[0])
     angle3 = calculate_angle(corners[2], corners[0], corners[1])
     angle_sum = angle1 + angle2 + angle3
-    if abs(angle_sum - 180) > 30:
+    if abs(angle_sum - 180) > 45:
         return False
-    if angle1 < 20 or angle2 < 20 or angle3 < 20:
+    if angle1 < 12 or angle2 < 12 or angle3 < 12:
         return False
+    rect_angle_count = 0
     for a in (angle1, angle2, angle3):
-        if 65 < a < 115:
-            return False
+        if 80 < a < 100:
+            rect_angle_count += 1
+    if rect_angle_count >= 2:
+        return False
     return True
 
 def find_triangles_from_contours(img):
     triangles = []
     try:
         img_gray = img.to_grayscale()
-        img_binary = img_gray.binary([(0, 100)], invert=True)
+        img_binary = img_gray.binary([(123, 162)], invert=True)
         rects = img_binary.find_rects(threshold=1000, roi=None)
         for rect in rects:
             corners = rect.corners()
@@ -103,9 +111,9 @@ def find_triangles_from_contours(img):
 def find_triangles_from_blobs(img):
     triangles = []
     try:
-        blobs = img.find_blobs([(23, 14, -7, 4, -6, 5)],
-                              pixels_threshold=200,
-                              area_threshold=500,
+        blobs = img.find_blobs([(53, 68, -13, 1, -4, 15)],
+                              pixels_threshold=100,
+                              area_threshold=100,
                               merge=True)
         for blob in blobs:
             x, y, w, h = blob.rect()
