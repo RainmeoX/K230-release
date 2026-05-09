@@ -1,4 +1,4 @@
-# Copyright 2026 [Your Name]. All rights reserved.
+# Copyright 2026 RainmeoX-ZeYu. All rights reserved.
 # Licensed under the Apache License, Version 2.0.
 
 import math

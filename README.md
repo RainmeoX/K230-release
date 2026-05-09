@@ -40,7 +40,7 @@ K230-release/
 git clone <repository-url>
 cd K230-release
 
-# 运行主程序
+# 运行主程序（需在 K230 开发板环境中执行）
 python main.py
 ```
 
@@ -63,4 +63,8 @@ python main.py
 
 ## 版权声明
 
-Copyright 2026 [Your Name]. All rights reserved.
+**作者**: RainmeoX-ZeYu
+
+Copyright © 2026 RainmeoX-ZeYu. All rights reserved.
+
+本项目采用 [Apache License 2.0](LICENSE) 开源许可证。使用、修改或分发本代码时，必须保留原作者署名。
